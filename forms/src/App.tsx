@@ -171,8 +171,10 @@ export default function App() {
     setSubmitError(null);
     setSubmitted(false);
 
+    const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+
     try {
-      const response = await fetch('http://localhost:8000/submit', {
+      const response = await fetch(`${API_BASE_URL}/submit`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
